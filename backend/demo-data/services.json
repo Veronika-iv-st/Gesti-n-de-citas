@@ -1,0 +1,16 @@
+﻿{
+  "services": [
+    { "id": "s_acta_pre", "name": "ACTA PRECONTRACTUAL", "duration_minutes": 60 },
+    { "id": "s_compraventa", "name": "COMPRAVENTA", "duration_minutes": 90 },
+    { "id": "s_prestamo", "name": "PRESTAMO", "duration_minutes": 60 },
+    { "id": "s_poder", "name": "PODER", "duration_minutes": 30 },
+    { "id": "s_acta", "name": "ACTA", "duration_minutes": 30 },
+    { "id": "s_jura", "name": "JURA NACIONALIDAD", "duration_minutes": 45 },
+    { "id": "s_pareja", "name": "PAREJA HECHO", "duration_minutes": 60 },
+    { "id": "s_capitulaciones", "name": "CAPITULACIONES MATRIMONIALES", "duration_minutes": 60 },
+    { "id": "s_expediente", "name": "EXPEDIENTE MATRIMONIAL", "duration_minutes": 60 },
+    { "id": "s_matrimonio", "name": "MATRIMONIO / DIVORCIO", "duration_minutes": 90 },
+    { "id": "s_mercantil", "name": "MERCANTIL *", "duration_minutes": 60 },
+    { "id": "s_poliza", "name": "POLIZA", "duration_minutes": 30 }
+  ]
+}

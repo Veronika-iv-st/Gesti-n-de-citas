@@ -1,0 +1,69 @@
+﻿# Prisma schema (borrador)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id        String   @id @default(uuid())
+  nombre    String
+  apellidos String
+  telefono  String
+  correo    String   @unique
+  createdAt DateTime @default(now())
+  appointments Appointment[]
+}
+
+model Employee {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+  appointments Appointment[]
+}
+
+model Room {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  appointments Appointment[]
+}
+
+model Service {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  durationMinutes Int
+  createdAt DateTime @default(now())
+  appointments Appointment[]
+}
+
+model Appointment {
+  id            String   @id @default(uuid())
+  publicId      String   @unique
+  clientId      String
+  employeeId    String?
+  roomId        String?
+  serviceId     String
+  startAt       DateTime
+  endAt         DateTime
+  status        String
+  notes         String?
+  assigneeEmail String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  client   Client   @relation(fields: [clientId], references: [id])
+  employee Employee? @relation(fields: [employeeId], references: [id])
+  room     Room?    @relation(fields: [roomId], references: [id])
+  service  Service  @relation(fields: [serviceId], references: [id])
+
+  @@index([startAt])
+  @@index([employeeId, startAt])
+  @@index([roomId, startAt])
+  @@index([status])
+}

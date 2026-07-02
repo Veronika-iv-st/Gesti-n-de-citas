@@ -1,0 +1,22 @@
+Encabezado
+• Opcional
+Texto del encabezado
+Hola {{1}}
+
+
+
+Le recordamos que tiene una cita en la Notaría de Jorge Barberá para la firma de una escritura de {{1}}  el próximo {{2}} a las {{3}} h
+
+📅 Fecha: {{4}}
+
+🕒 Hora: {{5}}
+
+Por favor, confirme su asistencia pulsando en *Confirmar.*
+
+Solo si necesita modificar la cita, seleccione *Reagendar*.
+
+Para el caso de que finalmente no vaya a acudir a la cita le rogamos que pulse *Cancelar*.
+
+Este chat es tan solo para la confirmación o modificación de citas, sin que pueda mantenerse conversación por no recibir los mensajes.
+
+Para cualquier aclaración o duda contacte a través de www.notariajorgebarbera.com.

@@ -1,0 +1,12 @@
+﻿{
+  "employees": [
+    { "id": "e_alejandro", "name": "ALEJANDRO", "email": "alejandro@empresa.com" },
+    { "id": "e_eva", "name": "EVA", "email": "eva@empresa.com" },
+    { "id": "e_graciella", "name": "GRACIELLA", "email": "graciella@empresa.com" },
+    { "id": "e_gerardo", "name": "GERARDO", "email": "gerardo@empresa.com" },
+    { "id": "e_sergio", "name": "SERGIO", "email": "sergio@empresa.com" },
+    { "id": "e_maria", "name": "MARIA", "email": "maria@empresa.com" },
+    { "id": "e_maria_segovia", "name": "MARIA SEGOVIA", "email": "maria.segovia@empresa.com" },
+    { "id": "e_maria_angeles", "name": "MARIA ANGELES", "email": "maria.angeles@empresa.com" }
+  ]
+}

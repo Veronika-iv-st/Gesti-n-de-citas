@@ -1,0 +1,400 @@
+{
+  "clients": [
+    {
+      "id": "c_001",
+      "nombre": "Lucia",
+      "apellidos": "Gomez",
+      "telefono": "+34 600 111 222",
+      "correo": "lucia.gomez@example.com"
+    },
+    {
+      "id": "c_002",
+      "nombre": "Javier",
+      "apellidos": "Martin",
+      "telefono": "+34 600 333 444",
+      "correo": "javier.martin@example.com"
+    },
+    {
+      "id": "c_003",
+      "nombre": "Sofia",
+      "apellidos": "Lopez",
+      "telefono": "+34 600 555 666",
+      "correo": "sofia.lopez@example.com"
+    }
+  ],
+  "employees": [
+    {
+      "id": "e_alejandro",
+      "name": "ALEJANDRO",
+      "email": "alejandro@empresa.com"
+    },
+    {
+      "id": "e_eva",
+      "name": "EVA",
+      "email": "eva@empresa.com"
+    },
+    {
+      "id": "e_graciella",
+      "name": "GRACIELLA",
+      "email": "graciella@empresa.com"
+    },
+    {
+      "id": "e_gerardo",
+      "name": "GERARDO",
+      "email": "gerardo@empresa.com"
+    },
+    {
+      "id": "e_sergio",
+      "name": "SERGIO",
+      "email": "sergio@empresa.com"
+    },
+    {
+      "id": "e_maria",
+      "name": "MARIA",
+      "email": "maria@empresa.com"
+    },
+    {
+      "id": "e_maria_segovia",
+      "name": "MARIA SEGOVIA",
+      "email": "maria.segovia@empresa.com"
+    },
+    {
+      "id": "e_maria_angeles",
+      "name": "MARIA ANGELES",
+      "email": "maria.angeles@empresa.com"
+    }
+  ],
+  "services": [
+    {
+      "id": "s_acta_pre",
+      "name": "ACTA PRECONTRACTUAL",
+      "duration_minutes": 60
+    },
+    {
+      "id": "s_compraventa",
+      "name": "COMPRAVENTA",
+      "duration_minutes": 90
+    },
+    {
+      "id": "s_prestamo",
+      "name": "PRESTAMO",
+      "duration_minutes": 60
+    },
+    {
+      "id": "s_poder",
+      "name": "PODER",
+      "duration_minutes": 30
+    },
+    {
+      "id": "s_acta",
+      "name": "ACTA",
+      "duration_minutes": 30
+    },
+    {
+      "id": "s_jura",
+      "name": "JURA NACIONALIDAD",
+      "duration_minutes": 45
+    },
+    {
+      "id": "s_pareja",
+      "name": "PAREJA HECHO",
+      "duration_minutes": 60
+    },
+    {
+      "id": "s_capitulaciones",
+      "name": "CAPITULACIONES MATRIMONIALES",
+      "duration_minutes": 60
+    },
+    {
+      "id": "s_expediente",
+      "name": "EXPEDIENTE MATRIMONIAL",
+      "duration_minutes": 60
+    },
+    {
+      "id": "s_matrimonio",
+      "name": "MATRIMONIO / DIVORCIO",
+      "duration_minutes": 90
+    },
+    {
+      "id": "s_mercantil",
+      "name": "MERCANTIL *",
+      "duration_minutes": 60
+    },
+    {
+      "id": "s_poliza",
+      "name": "POLIZA",
+      "duration_minutes": 30
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r_1",
+      "name": "SALA 1"
+    },
+    {
+      "id": "r_2",
+      "name": "SALA 2"
+    },
+    {
+      "id": "r_3",
+      "name": "SALA 3"
+    },
+    {
+      "id": "r_4",
+      "name": "SALA 4"
+    },
+    {
+      "id": "r_5",
+      "name": "SALA 5"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "a_001",
+      "public_id": "LUCIA_GOMEZ-COMPRAVENTA-20260125",
+      "client_id": "c_001",
+      "employee_id": "e_eva",
+      "room_id": "r_1",
+      "service_id": "s_compraventa",
+      "start_at": "2026-01-25T10:00:00",
+      "end_at": "2026-01-25T11:30:00",
+      "status": "confirmado",
+      "notes": "Traer documentación original",
+      "assignee_email": "eva@empresa.com"
+    },
+    {
+      "id": "a_002",
+      "public_id": "JAVIER_MARTIN-ACTA-20260125",
+      "client_id": "c_002",
+      "employee_id": null,
+      "room_id": null,
+      "service_id": "s_acta",
+      "start_at": "2026-01-25T11:00:00",
+      "end_at": "2026-01-25T11:30:00",
+      "status": "sin_agendar",
+      "notes": "",
+      "assignee_email": null
+    },
+    {
+      "id": "a_003",
+      "public_id": "SOFIA_LOPEZ-PODER-20260125",
+      "client_id": "c_003",
+      "employee_id": "e_maria",
+      "room_id": "r_2",
+      "service_id": "s_poder",
+      "start_at": "2026-01-25T15:00:00",
+      "end_at": "2026-01-25T15:30:00",
+      "status": "en_progreso",
+      "notes": "",
+      "assignee_email": "maria@empresa.com"
+    },
+    {
+      "id": "a_004",
+      "public_id": "LUCIA_GOMEZ-PODER-20260125",
+      "client_id": "c_001",
+      "employee_id": "e_eva",
+      "room_id": "r_3",
+      "service_id": "s_poder",
+      "start_at": "2026-01-25T12:00:00",
+      "end_at": "2026-01-25T12:30:00",
+      "status": "agendado",
+      "notes": "",
+      "assignee_email": "eva@empresa.com"
+    },
+    {
+      "id": "a_005",
+      "public_id": "JAVIER_MARTIN-PRESTAMO-20260125",
+      "client_id": "c_002",
+      "employee_id": "e_gerardo",
+      "room_id": "r_4",
+      "service_id": "s_prestamo",
+      "start_at": "2026-01-25T13:00:00",
+      "end_at": "2026-01-25T14:00:00",
+      "status": "confirmado",
+      "notes": "",
+      "assignee_email": "gerardo@empresa.com"
+    },
+    {
+      "id": "a_006",
+      "public_id": "SOFIA_LOPEZ-ACTA-20260126",
+      "client_id": "c_003",
+      "employee_id": null,
+      "room_id": "r_2",
+      "service_id": "s_acta",
+      "start_at": "2026-01-26T09:00:00",
+      "end_at": "2026-01-26T09:30:00",
+      "status": "sin_agendar",
+      "notes": "",
+      "assignee_email": null
+    },
+    {
+      "id": "a_007",
+      "public_id": "LUCIA_GOMEZ-PAREJA_HECHO-20260126",
+      "client_id": "c_001",
+      "employee_id": null,
+      "room_id": "r_3",
+      "service_id": "s_pareja",
+      "start_at": "2026-01-26T10:30:00",
+      "end_at": "2026-01-26T11:30:00",
+      "status": "sin_agendar",
+      "notes": "",
+      "assignee_email": null
+    },
+    {
+      "id": "a_008",
+      "public_id": "JAVIER_MARTIN-JURA-20260126",
+      "client_id": "c_002",
+      "employee_id": null,
+      "room_id": "r_1",
+      "service_id": "s_jura",
+      "start_at": "2026-01-26T12:00:00",
+      "end_at": "2026-01-26T12:45:00",
+      "status": "sin_agendar",
+      "notes": "",
+      "assignee_email": null
+    },
+    {
+      "id": "a_009",
+      "public_id": "SOFIA_LOPEZ-CAPITULACIONES-20260127",
+      "client_id": "c_003",
+      "employee_id": null,
+      "room_id": "r_4",
+      "service_id": "s_capitulaciones",
+      "start_at": "2026-01-27T10:00:00",
+      "end_at": "2026-01-27T11:00:00",
+      "status": "sin_agendar",
+      "notes": "",
+      "assignee_email": null
+    },
+    {
+      "id": "a_010",
+      "public_id": "LUCIA_GOMEZ-EXPEDIENTE-20260127",
+      "client_id": "c_001",
+      "employee_id": "e_sergio",
+      "room_id": "r_5",
+      "service_id": "s_expediente",
+      "start_at": "2026-01-27T12:00:00",
+      "end_at": "2026-01-27T13:00:00",
+      "status": "confirmado",
+      "notes": "",
+      "assignee_email": "sergio@empresa.com"
+    },
+    {
+      "id": "a_011",
+      "public_id": "JAVIER_MARTIN-MATRIMONIO-20260128",
+      "client_id": "c_002",
+      "employee_id": "e_graciella",
+      "room_id": "r_1",
+      "service_id": "s_matrimonio",
+      "start_at": "2026-01-28T09:00:00",
+      "end_at": "2026-01-28T10:30:00",
+      "status": "agendado",
+      "notes": "",
+      "assignee_email": "graciella@empresa.com"
+    },
+    {
+      "id": "a_012",
+      "public_id": "SOFIA_LOPEZ-POLIZA-20260128",
+      "client_id": "c_003",
+      "employee_id": "e_maria_segovia",
+      "room_id": "r_2",
+      "service_id": "s_poliza",
+      "start_at": "2026-01-28T11:00:00",
+      "end_at": "2026-01-28T11:30:00",
+      "status": "confirmado",
+      "notes": "",
+      "assignee_email": "maria.segovia@empresa.com"
+    },
+    {
+      "id": "a_013",
+      "public_id": "LUCIA_GOMEZ-ACTA-20260129",
+      "client_id": "c_001",
+      "employee_id": "e_maria_angeles",
+      "room_id": "r_3",
+      "service_id": "s_acta",
+      "start_at": "2026-01-29T10:00:00",
+      "end_at": "2026-01-29T10:30:00",
+      "status": "en_progreso",
+      "notes": "",
+      "assignee_email": "maria.angeles@empresa.com"
+    },
+    {
+      "id": "a_014",
+      "public_id": "JAVIER_MARTIN-MERCANTIL-20260129",
+      "client_id": "c_002",
+      "employee_id": "e_gerardo",
+      "room_id": "r_4",
+      "service_id": "s_mercantil",
+      "start_at": "2026-01-29T12:00:00",
+      "end_at": "2026-01-29T13:00:00",
+      "status": "concluido",
+      "notes": "",
+      "assignee_email": "gerardo@empresa.com"
+    },
+    {
+      "id": "a_015",
+      "public_id": "SOFIA_LOPEZ-ACTA-20260130",
+      "client_id": "c_003",
+      "employee_id": "e_alejandro",
+      "room_id": "r_1",
+      "service_id": "s_compraventa",
+      "start_at": "2026-01-30T09:00:00",
+      "end_at": "2026-01-30T09:30:00",
+      "status": "agendado",
+      "notes": "",
+      "assignee_email": "alejandro@empresa.com"
+    },
+    {
+      "id": "a_016",
+      "public_id": "LUCIA_GOMEZ-PRESTAMO-20260130",
+      "client_id": "c_001",
+      "employee_id": "e_sergio",
+      "room_id": "r_5",
+      "service_id": "s_prestamo",
+      "start_at": "2026-01-30T10:30:00",
+      "end_at": "2026-01-30T11:30:00",
+      "status": "confirmado",
+      "notes": "",
+      "assignee_email": "sergio@empresa.com"
+    },
+    {
+      "id": "a_017",
+      "public_id": "SOFIA_LOPEZ-SIN_CAT-20260124",
+      "client_id": "c_003",
+      "employee_id": null,
+      "room_id": null,
+      "service_id": "s_acta",
+      "start_at": "2026-01-24T10:00:00",
+      "end_at": "2026-01-24T10:30:00",
+      "status": "sin_categorizar",
+      "notes": "",
+      "assignee_email": null
+    },
+    {
+      "id": "a_018",
+      "public_id": "LUCIA_GOMEZ-SIN_CAT-20260124",
+      "client_id": "c_001",
+      "employee_id": null,
+      "room_id": null,
+      "service_id": "s_acta",
+      "start_at": "2026-01-24T11:00:00",
+      "end_at": "2026-01-24T11:30:00",
+      "status": "sin_categorizar",
+      "notes": "",
+      "assignee_email": null
+    },
+    {
+      "id": "a_019",
+      "public_id": "JAVIER_MARTIN-SIN_CAT-20260124",
+      "client_id": "c_002",
+      "employee_id": null,
+      "room_id": null,
+      "service_id": "s_acta",
+      "start_at": "2026-01-24T12:00:00",
+      "end_at": "2026-01-24T12:30:00",
+      "status": "sin_categorizar",
+      "notes": "",
+      "assignee_email": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿{
+  "rooms": [
+    { "id": "r_1", "name": "SALA 1" },
+    { "id": "r_2", "name": "SALA 2" },
+    { "id": "r_3", "name": "SALA 3" },
+    { "id": "r_4", "name": "SALA 4" },
+    { "id": "r_5", "name": "SALA 5" }
+  ]
+}

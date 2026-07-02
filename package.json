@@ -1,0 +1,10 @@
+﻿{
+  "name": "agenda-pro",
+  "private": true,
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev:demo": "node backend/src/demo-server.js",
+    "dev:backend": "node backend/src/main.js",
+    "dev:frontend": "node frontend/dev-server.js"
+  }
+}

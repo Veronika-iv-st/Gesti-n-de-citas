@@ -1,0 +1,1251 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda Corporativa</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #ffffff;
+        --card-bg: #ffffff;
+        --accent: #2b6cb0;
+        --accent-soft: rgba(43, 108, 176, 0.12);
+        --accent-soft-strong: rgba(43, 108, 176, 0.18);
+        --text: #1f2933;
+        --text-soft: #64748b;
+        --border-subtle: rgba(148, 163, 184, 0.45);
+        --panel-bg: #f2f6ff;
+        --panel-bg-light: #f7f9ff;
+        --radius-lg: 8px;
+        --radius-xl: 10px;
+        --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.08);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #ffffff;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        color: var(--text);
+      }
+
+      .app {
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 260px;
+        background: linear-gradient(180deg, #f7faff, #eef4fb);
+        border-right: 1px solid var(--border-subtle);
+        padding: 20px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        z-index: 60;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+
+      .nav {
+        display: grid;
+        gap: 10px;
+      }
+
+      .nav button {
+        background: #ffffff;
+        color: var(--text);
+        border: 1px solid var(--border-subtle);
+        padding: 10px 12px;
+        border-radius: var(--radius-lg);
+        text-align: left;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+
+      .nav button.active {
+        border-color: var(--accent);
+        background: var(--accent-soft-strong);
+        color: #1f2933;
+        box-shadow: 0 0 0 1px rgba(43, 108, 176, 0.25);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid var(--border-subtle);
+        font-size: 0.75rem;
+        color: var(--text-soft);
+      }
+
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+      }
+
+      .content {
+        padding: 70px 14px 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      .app-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        z-index: 55;
+      }
+      .app-title {
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .app-title .logo-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #2b6cb0, #5fa1e6);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .menu-btn {
+        border: 1px solid var(--border-subtle);
+        background: #ffffff;
+        border-radius: 6px;
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+      .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.2);
+        display: none;
+        z-index: 50;
+      }
+      .sidebar-backdrop.open {
+        display: block;
+      }
+
+      .title {
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      .panel {
+        background: #ffffff;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-subtle);
+        padding: 16px;
+        box-shadow: var(--shadow-soft);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .panel .panel {
+        background: #ffffff;
+      }
+      .list-card {
+        background: #ffffff;
+        border: 1px solid rgba(43, 108, 176, 0.25);
+        box-shadow: none;
+      }
+      .list-card::before {
+        display: none;
+      }
+      .scroll-list {
+        max-height: 360px;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(43, 108, 176, 0.08), transparent 60%);
+        opacity: 0.8;
+        pointer-events: none;
+      }
+
+      .panel > * { position: relative; z-index: 1; }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid.table {
+        grid-template-columns: 1.2fr 1fr;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
+      .table-edit {
+        table-layout: fixed;
+      }
+      .table-edit th,
+      .table-edit td {
+        vertical-align: top;
+      }
+      .table-edit th,
+      .table-edit td {
+        padding: 8px 6px;
+      }
+      .table-edit select,
+      .table-edit input {
+        width: 100%;
+      }
+      .table-edit .col-client { width: 220px; }
+      .table-edit .col-service { width: 150px; }
+      .table-edit .col-date { width: 160px; }
+      .table-edit .col-emp { width: 140px; }
+      .table-edit .col-room { width: 80px; }
+      .table-edit .col-status { width: 120px; }
+      .table-edit .col-notes { width: 140px; }
+      .table-edit .col-action { width: 90px; }
+      .table-edit td.col-action {
+        text-align: right;
+      }
+      .table-edit select {
+        max-width: 100%;
+      }
+      .table-scroll {
+        max-height: 520px;
+        overflow-y: auto;
+      }
+      .save-btn {
+        width: 100%;
+      }
+      .subtext {
+        font-size: 0.7rem;
+        color: var(--text-soft);
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      th, td {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border-subtle);
+        text-align: left;
+      }
+
+      th {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-soft);
+      }
+
+      select, button, input {
+        font-family: inherit;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        background: #ffffff;
+        color: var(--text);
+      }
+
+      button.primary {
+        background: var(--accent);
+        color: #ffffff;
+        border: none;
+        cursor: pointer;
+      }
+      .pill button {
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+      }
+
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+      }
+      #calendarDate {
+        margin-left: 8px;
+      }
+
+      .day {
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 8px;
+        min-height: 110px;
+        background: #ffffff;
+        cursor: pointer;
+      }
+
+      .day h4 {
+        margin: 0 0 6px 0;
+        font-size: 0.7rem;
+        color: var(--text-soft);
+      }
+      .day.selected {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(183, 123, 82, 0.2);
+      }
+
+      .appt {
+        background: #ffffff;
+        border-left: 3px solid var(--accent);
+        padding: 6px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+        font-size: 0.7rem;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+
+      .column {
+        background: #ffffff;
+        border: 1px dashed var(--border-subtle);
+        border-radius: 6px;
+        padding: 10px;
+        min-height: 240px;
+      }
+
+      .column h3 {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-soft);
+        margin: 0 0 10px 0;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 8px;
+        margin-bottom: 8px;
+        cursor: grab;
+      }
+
+      .status-chip {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        background: #ffffff;
+        border: 1px solid rgba(43, 108, 176, 0.35);
+        color: #2b6cb0;
+      }
+
+      .s-confirmado { }
+      .s-sin_agendar { }
+      .s-en_progreso { }
+      .s-agendado { }
+      .s-sin_categorizar { }
+      .s-concluido { }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 50;
+      }
+      .modal {
+        width: min(560px, 92vw);
+        background: #ffffff;
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-soft);
+        padding: 18px 20px;
+        position: relative;
+      }
+      .modal h3 { margin: 0 0 10px 0; }
+      .modal .close-btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        border: none;
+        background: transparent;
+        width: auto;
+        height: auto;
+        border-radius: 0;
+        cursor: pointer;
+        color: #1f2933;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-shadow: 0 1px 0 #ffffff, 0 3px 10px rgba(15, 23, 42, 0.25);
+      }
+      .modal dl {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 6px 10px;
+        font-size: 0.85rem;
+      }
+      .modal dt { color: var(--text-soft); text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.08em; }
+      .modal dd { margin: 0; }
+      .hidden { display: none !important; }
+      .modal-backdrop.hidden { display: none !important; }
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .modal-error {
+        color: #b91c1c;
+        font-size: 0.75rem;
+        margin-top: 6px;
+      }
+
+      @media (max-width: 980px) {
+        .content { padding: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">Notaría Jorge Barberá</div>
+        <div class="nav">
+          <button class="active" data-view="table">Citas (tabla)</button>
+          <button data-view="calendar">Calendario</button>
+          <button data-view="board-status">Modificaciones por estado</button>
+          <button data-view="board-employee">Modificaciones por empleado</button>
+        </div>
+        <div class="pill"><span class="pill-dot"></span>Demo local</div>
+      </aside>
+
+      <header class="app-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="menu-btn" id="menuBtn">☰ Menú</button>
+          <div class="app-title"><span class="logo-mark">NJB</span>Notaría Jorge Barberá</div>
+        </div>
+        <div class="pill" id="viewHint">Citas (tabla)</div>
+      </header>
+
+      <main class="content">
+        <div class="topbar">
+          <div class="title" id="viewTitle">Citas (tabla)</div>
+        </div>
+
+        <section class="panel" id="view-table">
+          <div class="grid table">
+            <div class="panel info-panel">
+              <h3>Calendario rápido (lista por fecha)</h3>
+              <div id="calendarList" class="grid scroll-list"></div>
+            </div>
+            <div class="panel info-panel">
+              <h3>Citas sin asignar</h3>
+              <div id="unassignedList" class="grid scroll-list"></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:16px;">
+            <h3>Tabla editable</h3>
+            <div class="table-scroll">
+              <table class="table-edit">
+              <thead>
+                <tr>
+                  <th class="col-client">Cliente</th>
+                  <th class="col-service">Servicio</th>
+                  <th class="col-date">Fecha</th>
+                  <th class="col-emp">Empleado</th>
+                  <th class="col-room">Sala</th>
+                  <th class="col-status">Estado</th>
+                  <th class="col-notes">Notas</th>
+                  <th class="col-action">Accion</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="view-calendar">
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px; flex-wrap: wrap;">
+            <span class="pill" id="calendarMonthLabel">Enero 2026</span>
+            <div class="pill" style="gap:8px;">
+              <button id="calModeGeneral" type="button">General</button>
+              <button id="calModeEmployee" type="button">Por empleado</button>
+            </div>
+            <label>
+              Mes:
+              <select id="calendarMonth"></select>
+            </label>
+            <label>
+              Año:
+              <select id="calendarYear"></select>
+            </label>
+            <label>
+              Empleado:
+              <select id="employeeFilter"></select>
+            </label>
+            <input id="calendarDate" type="date" class="hidden" />
+          </div>
+          <div class="panel" style="margin-bottom:12px;">
+            <div id="calendarMonthGrid" class="calendar"></div>
+          </div>
+          <div class="panel">
+            <h3>Citas del día</h3>
+            <div id="calendarDayList" class="grid"></div>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="view-board-status">
+          <div class="board" id="statusBoard"></div>
+        </section>
+
+        <section class="panel hidden" id="view-board-employee">
+          <div class="board" id="employeeBoard"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="close-btn" id="modalClose" aria-label="Cerrar">×</button>
+        <h3 id="modalTitle">Detalle de cita</h3>
+        <dl id="modalBody"></dl>
+      </div>
+    </div>
+
+    <div id="serviceModalBackdrop" class="modal-backdrop hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+        <button class="close-btn" id="serviceModalClose" aria-label="Cerrar">×</button>
+        <h3 id="serviceModalTitle">Asignar servicio</h3>
+        <p style="margin:0 0 8px 0; color: var(--text-soft); font-size: 0.85rem;">
+          La cita estaba en “sin categorizar”. Selecciona un servicio para moverla.
+        </p>
+        <label>
+          Servicio:
+          <select id="serviceModalSelect"></select>
+        </label>
+        <div id="serviceModalError" class="modal-error hidden">Debes seleccionar un servicio para continuar.</div>
+        <div class="modal-actions">
+          <button id="serviceModalCancel" type="button">Cancelar</button>
+          <button id="serviceModalConfirm" type="button" class="primary">Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dateModalBackdrop" class="modal-backdrop hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dateModalTitle">
+        <button class="close-btn" id="dateModalClose" aria-label="Cerrar">×</button>
+        <h3 id="dateModalTitle">Asignar fecha</h3>
+        <p style="margin:0 0 8px 0; color: var(--text-soft); font-size: 0.85rem;">
+          La cita estaba en “sin agendar”. Selecciona fecha y hora para moverla.
+        </p>
+        <label>
+          Calendario:
+          <input id="dateModalPicker" type="date" />
+        </label>
+        <label style="margin-top:8px; display:inline-block;">
+          Hora:
+          <input id="dateModalTime" type="time" />
+        </label>
+        <div id="dateModalError" class="modal-error hidden">Debes seleccionar una fecha y hora.</div>
+        <div class="modal-actions">
+          <button id="dateModalCancel" type="button">Cancelar</button>
+          <button id="dateModalConfirm" type="button" class="primary">Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirmModalBackdrop" class="modal-backdrop hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <button class="close-btn" id="confirmModalClose" aria-label="Cerrar">×</button>
+        <h3 id="confirmModalTitle">Confirmar cambio</h3>
+        <p id="confirmModalText" style="margin:0 0 8px 0; color: var(--text-soft); font-size: 0.9rem;"></p>
+        <div class="modal-actions">
+          <button id="confirmModalCancel" type="button">Cancelar</button>
+          <button id="confirmModalAccept" type="button" class="primary">Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const apiBase = `${location.origin}/api`;
+      let state = { clients: [], employees: [], services: [], rooms: [], appointments: [] };
+      let calendarMode = "general";
+      let selectedEmployeeId = "";
+      let pendingStatusMove = null;
+      let pendingDateMove = null;
+      let pendingEmployeeMove = null;
+      let pendingInlineAssign = null;
+      let selectedDate = "2026-01-25";
+      let selectedMonth = 0;
+      let selectedYear = 2026;
+
+      const views = {
+        table: { title: "Citas (tabla)" },
+        calendar: { title: "Calendario" },
+        "board-status": { title: "Modificaciones por estado" },
+        "board-employee": { title: "Modificaciones por empleado" },
+      };
+
+      function setView(name) {
+        document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+        document.getElementById("viewTitle").textContent = views[name].title;
+        document.getElementById("viewHint").textContent = views[name].title;
+
+        document.getElementById("view-table").classList.toggle("hidden", name !== "table");
+        document.getElementById("view-calendar").classList.toggle("hidden", name !== "calendar");
+        document.getElementById("view-board-status").classList.toggle("hidden", name !== "board-status");
+        document.getElementById("view-board-employee").classList.toggle("hidden", name !== "board-employee");
+
+        if (name === "calendar") {
+          renderCalendar();
+        }
+      }
+
+      async function loadAll() {
+        const [clients, employees, services, rooms, appointments] = await Promise.all([
+          fetch(`${apiBase}/clients`).then(r => r.json()),
+          fetch(`${apiBase}/employees`).then(r => r.json()),
+          fetch(`${apiBase}/services`).then(r => r.json()),
+          fetch(`${apiBase}/rooms`).then(r => r.json()),
+          fetch(`${apiBase}/appointments`).then(r => r.json())
+        ]);
+        state = { clients, employees, services, rooms, appointments };
+        renderAll();
+      }
+
+      function byId(list) { return Object.fromEntries(list.map(x => [x.id, x])); }
+      function toLocalInput(iso) { return iso ? iso.slice(0, 16) : ""; }
+      function fromLocalInput(value) { return value ? `${value}:00` : null; }
+      function formatLocal(dt) {
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}:00`;
+      }
+      function addMinutesISO(iso, minutes) {
+        const dt = new Date(iso);
+        dt.setMinutes(dt.getMinutes() + minutes);
+        return formatLocal(dt);
+      }
+      const employeePalette = [
+        "#C9E4F6", // Azul base
+        "#E1D5F2", // Lila claro
+        "#F6D1C1", // Melocotón
+        "#CFE8D8", // Verde suave
+        "#BEE4DA", // Verde menta
+        "#F6E9C9", // Amarillo claro
+        "#F3B6B6", // Coral suave
+        "#D3C4E8", // Lavanda
+        "#E9ECEF", // Gris claro
+        "#CED4DA"  // Gris medio
+      ];
+      function employeeColor(employeeId) {
+        if (!employeeId) return null;
+        const fixed = {
+          e_alejandro: "#C9E4F6",
+          e_eva: "#F6E9C9",
+          e_graciella: "#E8DDC9",
+          e_gerardo: "#FFF1B8",
+          e_sergio: "#E9ECEF",
+          e_maria: "#C9D8B6",
+          e_maria_segovia: "#F3B6B6",
+          e_maria_angeles: "#D3C4E8"
+        };
+        if (fixed[employeeId]) return fixed[employeeId];
+        const idx = state.employees.findIndex(e => e.id === employeeId);
+        if (idx === -1) return employeePalette[0];
+        return employeePalette[idx % employeePalette.length];
+      }
+
+      function renderAll() {
+        renderTable();
+        renderCalendar();
+        renderBoardStatus();
+        renderBoardEmployee();
+      }
+
+      function renderTable() {
+        const clientsById = byId(state.clients);
+        const employeesById = byId(state.employees);
+        const servicesById = byId(state.services);
+        const roomsById = byId(state.rooms);
+
+        const list = document.getElementById("calendarList");
+        list.innerHTML = "";
+        state.appointments
+          .filter(a => a.status !== "concluido")
+          .slice()
+          .sort((a, b) => a.start_at.localeCompare(b.start_at))
+          .forEach(a => {
+          const client = clientsById[a.client_id];
+          const service = servicesById[a.service_id];
+          const emp = a.employee_id ? employeesById[a.employee_id] : null;
+          const item = document.createElement("div");
+          item.className = "panel list-card";
+          const bg = employeeColor(a.employee_id);
+          if (bg) item.style.background = bg;
+          item.innerHTML = `<strong>${a.start_at}</strong><br/>${client.nombre} ${client.apellidos} · ${service.name}<br/>${emp ? emp.name : "Sin empleado"}`;
+          item.addEventListener("click", () => openModal(a));
+          list.appendChild(item);
+        });
+
+        const unassigned = document.getElementById("unassignedList");
+        unassigned.innerHTML = "";
+        state.appointments.filter(a => !a.employee_id && a.status !== "concluido").forEach(a => {
+          const client = clientsById[a.client_id];
+          const service = servicesById[a.service_id];
+          const item = document.createElement("div");
+          item.className = "panel list-card";
+          item.innerHTML = `<strong>${a.start_at}</strong><br/>${client.nombre} ${client.apellidos} · ${service.name}`;
+          item.addEventListener("click", () => openModal(a));
+          unassigned.appendChild(item);
+        });
+
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+        state.appointments.forEach(a => {
+          const client = clientsById[a.client_id];
+          const service = servicesById[a.service_id];
+          const empOptions = [`<option value="">(sin asignar)</option>`]
+            .concat(state.employees.map(e => `<option value="${e.id}" ${e.id === a.employee_id ? "selected" : ""}>${e.name}</option>`))
+            .join("");
+          const roomOptions = [`<option value="">(sin sala)</option>`]
+            .concat(state.rooms.map(r => `<option value="${r.id}" ${r.id === a.room_id ? "selected" : ""}>${r.name}</option>`))
+            .join("");
+          const serviceOptions = state.services
+            .map(s => `<option value="${s.id}" ${s.id === a.service_id ? "selected" : ""}>${s.name}</option>`)
+            .join("");
+          const statusOptions = ["agendado", "sin_agendar", "sin_categorizar", "confirmado", "en_progreso", "concluido"]
+            .map(s => `<option value="${s}" ${s === a.status ? "selected" : ""}>${s.replace(/_/g, " ")}</option>`)
+            .join("");
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>
+              <div>${client.nombre} ${client.apellidos}</div>
+              <div class="subtext">${client.telefono || ""}</div>
+              <div class="subtext">${client.correo || ""}</div>
+            </td>
+            <td><select data-id="${a.id}" data-field="service_id">${serviceOptions}</select></td>
+            <td><input class="date-input" type="datetime-local" data-id="${a.id}" data-field="start_at" value="${toLocalInput(a.start_at)}"/></td>
+            <td><select data-id="${a.id}" data-field="employee_id">${empOptions}</select></td>
+            <td><select data-id="${a.id}" data-field="room_id">${roomOptions}</select></td>
+            <td><select data-id="${a.id}" data-field="status">${statusOptions}</select></td>
+            <td><input class="notes-input" type="text" data-id="${a.id}" data-field="notes" value="${a.notes || ""}"/></td>
+            <td class="col-action"><button class="primary save-btn" data-id="${a.id}">Guardar</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.id;
+            const empSel = tbody.querySelector(`select[data-id="${id}"][data-field="employee_id"]`);
+            const roomSel = tbody.querySelector(`select[data-id="${id}"][data-field="room_id"]`);
+            const serviceSel = tbody.querySelector(`select[data-id="${id}"][data-field="service_id"]`);
+            const statusSel = tbody.querySelector(`select[data-id="${id}"][data-field="status"]`);
+            const startInput = tbody.querySelector(`input[data-id="${id}"][data-field="start_at"]`);
+            const notesInput = tbody.querySelector(`input[data-id="${id}"][data-field="notes"]`);
+            const serviceId = serviceSel.value;
+            const duration = (state.services.find(s => s.id === serviceId) || {}).duration_minutes || 0;
+            const startAt = fromLocalInput(startInput.value);
+            const endAt = startAt ? addMinutesISO(startAt, duration) : null;
+            await updateAppointment(id, {
+              employee_id: empSel.value || null,
+              room_id: roomSel.value || null,
+              service_id: serviceId,
+              status: statusSel.value,
+              start_at: startAt,
+              end_at: endAt,
+              notes: notesInput.value || ""
+            });
+          });
+        });
+      }
+
+      function renderCalendar() {
+        const monthNames = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+        const select = document.getElementById("employeeFilter");
+        const isEmployeeMode = calendarMode === "employee";
+        if (isEmployeeMode) {
+          select.innerHTML = state.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join("");
+        } else {
+          select.innerHTML = `<option value="">Todos</option>` + state.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join("");
+        }
+        const monthSelect = document.getElementById("calendarMonth");
+        const yearSelect = document.getElementById("calendarYear");
+        if (!monthSelect.options.length) {
+          monthSelect.innerHTML = monthNames.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+        }
+        if (!yearSelect.options.length) {
+          yearSelect.innerHTML = [2025, 2026, 2027].map(y => `<option value="${y}">${y}</option>`).join("");
+        }
+        monthSelect.value = String(selectedMonth);
+        yearSelect.value = String(selectedYear);
+        document.getElementById("calendarMonthLabel").textContent = `${monthNames[selectedMonth]} ${selectedYear}`;
+        document.getElementById("calModeGeneral").classList.toggle("primary", !isEmployeeMode);
+        document.getElementById("calModeEmployee").classList.toggle("primary", isEmployeeMode);
+
+        let filterId = selectedEmployeeId || "";
+        if (isEmployeeMode) {
+          if (!filterId && state.employees.length > 0) {
+            filterId = state.employees[0].id;
+          }
+          selectedEmployeeId = filterId;
+        }
+        select.value = filterId;
+        const dateInput = document.getElementById("calendarDate");
+        if (!dateInput.value) dateInput.value = selectedDate;
+        selectedDate = dateInput.value || selectedDate;
+        selectedMonth = Number(selectedDate.slice(5, 7)) - 1;
+        selectedYear = Number(selectedDate.slice(0, 4));
+
+        const monthGrid = document.getElementById("calendarMonthGrid");
+        monthGrid.innerHTML = "";
+        const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dayKey = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const day = document.createElement("div");
+          day.className = "day" + (dayKey === selectedDate ? " selected" : "");
+          day.innerHTML = `<h4>${String(d).padStart(2, "0")}</h4>`;
+
+          const items = state.appointments
+            .filter(a => a.start_at.startsWith(dayKey))
+            .filter(a => !filterId || a.employee_id === filterId)
+            .slice()
+            .sort((a, b) => a.start_at.localeCompare(b.start_at));
+          items.forEach(a => {
+            const card = document.createElement("div");
+            card.className = "appt";
+            const bg = employeeColor(a.employee_id);
+            if (bg) card.style.background = bg;
+            const time = a.start_at ? a.start_at.slice(11, 16) : "";
+            const client = byId(state.clients)[a.client_id] || {};
+            const service = byId(state.services)[a.service_id] || {};
+            const label = `${service.name || ""} · ${client.nombre || ""} ${client.apellidos || ""}`.trim();
+            card.textContent = `${time} · ${label}`;
+            card.addEventListener("click", (e) => {
+              e.stopPropagation();
+              openModal(a);
+            });
+            day.appendChild(card);
+          });
+
+          day.addEventListener("click", () => {
+            selectedDate = dayKey;
+            dateInput.value = dayKey;
+            renderCalendar();
+          });
+
+          monthGrid.appendChild(day);
+        }
+
+        const list = document.getElementById("calendarDayList");
+        list.innerHTML = "";
+        const dayAppointments = state.appointments
+          .filter(a => a.start_at.startsWith(selectedDate))
+          .filter(a => !filterId || a.employee_id === filterId)
+          .slice()
+          .sort((a, b) => a.start_at.localeCompare(b.start_at));
+
+        if (dayAppointments.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "pill";
+          empty.textContent = "No hay citas para este día";
+          list.appendChild(empty);
+        }
+
+        dayAppointments.forEach(a => {
+          const card = document.createElement("div");
+          card.className = "appt";
+          const bg = employeeColor(a.employee_id);
+          if (bg) card.style.background = bg;
+          const time = a.start_at ? a.start_at.slice(11, 16) : "";
+          const client = byId(state.clients)[a.client_id] || {};
+          const service = byId(state.services)[a.service_id] || {};
+          const label = `${service.name || ""} · ${client.nombre || ""} ${client.apellidos || ""}`.trim();
+          card.textContent = `${time} · ${label}`;
+          card.addEventListener("click", () => openModal(a));
+          list.appendChild(card);
+        });
+
+        select.onchange = () => {
+          selectedEmployeeId = select.value || "";
+          if (selectedEmployeeId) calendarMode = "employee";
+          renderCalendar();
+        };
+        dateInput.onchange = () => {
+          selectedDate = dateInput.value || selectedDate;
+          renderCalendar();
+        };
+        monthSelect.onchange = () => {
+          selectedMonth = Number(monthSelect.value);
+          selectedDate = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-01`;
+          dateInput.value = selectedDate;
+          renderCalendar();
+        };
+        yearSelect.onchange = () => {
+          selectedYear = Number(yearSelect.value);
+          selectedDate = `${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}-01`;
+          dateInput.value = selectedDate;
+          renderCalendar();
+        };
+      }
+
+      function renderBoardStatus() {
+        const statuses = ["sin_categorizar", "sin_agendar", "agendado", "confirmado", "en_progreso", "concluido"];
+        const board = document.getElementById("statusBoard");
+        board.innerHTML = "";
+
+        statuses.forEach(status => {
+          const col = document.createElement("div");
+          col.className = "column";
+          col.dataset.status = status;
+          col.innerHTML = `<h3>${status.replace(/_/g, " ")}</h3>`;
+          col.addEventListener("dragover", e => e.preventDefault());
+          col.addEventListener("drop", async e => {
+            e.preventDefault();
+            const id = e.dataTransfer.getData("text/plain");
+            const appt = state.appointments.find(a => a.id === id);
+            if (!appt || appt.status === status) return;
+            if (appt.status === "sin_categorizar" && status !== "sin_categorizar") {
+              openServiceModal(id, status);
+              return;
+            }
+            if (appt.status === "sin_agendar" && status !== "sin_agendar") {
+              openDateModal(id, status);
+              return;
+            }
+            await updateAppointment(id, { status });
+          });
+
+          state.appointments.filter(a => a.status === status).forEach(a => {
+            col.appendChild(makeCard(a));
+          });
+
+          board.appendChild(col);
+        });
+      }
+
+      function renderBoardEmployee() {
+        const board = document.getElementById("employeeBoard");
+        board.innerHTML = "";
+
+        state.employees.forEach(emp => {
+          const col = document.createElement("div");
+          col.className = "column";
+          col.dataset.employee = emp.id;
+          col.innerHTML = `<h3>${emp.name}</h3>`;
+          col.addEventListener("dragover", e => e.preventDefault());
+          col.addEventListener("drop", async e => {
+            e.preventDefault();
+            const id = e.dataTransfer.getData("text/plain");
+            const appt = state.appointments.find(a => a.id === id);
+            if (!appt) return;
+            if (appt.employee_id === emp.id) return;
+            openConfirmEmployeeModal(appt, emp);
+          });
+
+          state.appointments.filter(a => a.employee_id === emp.id).forEach(a => {
+            col.appendChild(makeCard(a));
+          });
+
+          board.appendChild(col);
+        });
+      }
+
+      function makeCard(a) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const bg = employeeColor(a.employee_id);
+        if (bg) card.style.background = bg;
+        card.draggable = true;
+        card.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", a.id);
+        });
+        card.addEventListener("click", () => openModal(a));
+        card.innerHTML = `
+          <div><strong>${a.public_id}</strong></div>
+          <div class="status-chip s-${a.status}">${a.status.replace(/_/g, " ")}</div>
+        `;
+        return card;
+      }
+
+      function openModal(a) {
+        const clientsById = byId(state.clients);
+        const employeesById = byId(state.employees);
+        const servicesById = byId(state.services);
+        const roomsById = byId(state.rooms);
+        const client = clientsById[a.client_id] || {};
+        const service = servicesById[a.service_id] || {};
+        const employee = a.employee_id ? (employeesById[a.employee_id] || {}) : null;
+        const room = a.room_id ? (roomsById[a.room_id] || {}) : null;
+
+        const modalBody = document.getElementById("modalBody");
+        const assignSection = !a.employee_id ? `
+          <dt>Asignar empleado</dt>
+          <dd>
+            <select id="modalAssignSelect">
+              <option value="">Selecciona...</option>
+              ${state.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join("")}
+            </select>
+            <button id="modalAssignSave" class="primary" style="margin-left:8px;">Guardar</button>
+          </dd>
+        ` : "";
+
+        modalBody.innerHTML = `
+          <dt>Servicio</dt><dd>${service.name || ""}</dd>
+          <dt>Cliente</dt><dd>${client.nombre || ""} ${client.apellidos || ""}</dd>
+          <dt>Telefono</dt><dd>${client.telefono || "-"}</dd>
+          <dt>Correo</dt><dd>${client.correo || "-"}</dd>
+          <dt>Fecha</dt><dd>${a.start_at || ""}</dd>
+          <dt>Hora</dt><dd>${a.start_at ? a.start_at.slice(11, 16) : "-"}</dd>
+          <dt>Estado</dt><dd>${a.status || ""}</dd>
+          <dt>Empleado</dt><dd>${employee ? employee.name : "Sin asignar"}</dd>
+          <dt>Sala</dt><dd>${room ? room.name : "Sin sala"}</dd>
+          <dt>Notas</dt><dd>${a.notes || "-"}</dd>
+          <dt>Assignee</dt><dd>${a.assignee_email || "-"}</dd>
+          ${assignSection}
+        `;
+        document.getElementById("modalBackdrop").classList.remove("hidden");
+
+        if (!a.employee_id) {
+          const saveBtn = document.getElementById("modalAssignSave");
+          const select = document.getElementById("modalAssignSelect");
+          saveBtn.addEventListener("click", () => {
+            const employeeId = select.value;
+            if (!employeeId) return;
+            const emp = state.employees.find(e => e.id === employeeId);
+            pendingInlineAssign = { appointmentId: a.id, employeeId, assigneeEmail: emp ? emp.email : null, label: `${service.name || ""} · ${client.nombre || ""} ${client.apellidos || ""}`.trim() };
+            openConfirmInlineAssign();
+          });
+        }
+      }
+
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.add("hidden");
+      }
+
+      function openServiceModal(appointmentId, targetStatus) {
+        pendingStatusMove = { appointmentId, targetStatus };
+        const select = document.getElementById("serviceModalSelect");
+        select.innerHTML = `<option value="">Selecciona...</option>` + state.services
+          .map(s => `<option value="${s.id}">${s.name}</option>`)
+          .join("");
+        document.getElementById("serviceModalError").classList.add("hidden");
+        document.getElementById("serviceModalBackdrop").classList.remove("hidden");
+      }
+
+      function closeServiceModal() {
+        pendingStatusMove = null;
+        document.getElementById("serviceModalBackdrop").classList.add("hidden");
+      }
+
+      function openDateModal(appointmentId, targetStatus) {
+        pendingDateMove = { appointmentId, targetStatus };
+        document.getElementById("dateModalPicker").value = "";
+        document.getElementById("dateModalTime").value = "";
+        document.getElementById("dateModalError").classList.add("hidden");
+        document.getElementById("dateModalBackdrop").classList.remove("hidden");
+      }
+
+      function closeDateModal() {
+        pendingDateMove = null;
+        document.getElementById("dateModalBackdrop").classList.add("hidden");
+      }
+
+      function openConfirmEmployeeModal(appt, newEmp) {
+        const employeesById = byId(state.employees);
+        const clientsById = byId(state.clients);
+        const servicesById = byId(state.services);
+        const current = appt.employee_id ? (employeesById[appt.employee_id] || {}).name : "Sin asignar";
+        const next = newEmp ? newEmp.name : "Sin asignar";
+        const client = clientsById[appt.client_id] || {};
+        const service = servicesById[appt.service_id] || {};
+        const clientLabel = `${client.nombre || ""} ${client.apellidos || ""}`.trim();
+        const serviceLabel = service.name || "";
+        document.getElementById("confirmModalText").textContent =
+          `¿Seguro que quieres cambiar la cita ${serviceLabel} · ${clientLabel} del empleado ${current} al empleado ${next}?`;
+        pendingEmployeeMove = { appointmentId: appt.id, employeeId: newEmp.id, assigneeEmail: newEmp.email };
+        document.getElementById("confirmModalBackdrop").classList.remove("hidden");
+      }
+
+      function closeConfirmEmployeeModal() {
+        pendingEmployeeMove = null;
+        pendingInlineAssign = null;
+        document.getElementById("confirmModalBackdrop").classList.add("hidden");
+      }
+
+      function openConfirmInlineAssign() {
+        if (!pendingInlineAssign) return;
+        document.getElementById("confirmModalText").textContent =
+          `¿Seguro que quieres asignar la cita ${pendingInlineAssign.label} al empleado seleccionado?`;
+        document.getElementById("confirmModalBackdrop").classList.remove("hidden");
+      }
+
+      async function updateAppointment(id, patch) {
+        await fetch(`${apiBase}/appointments/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch)
+        });
+        await loadAll();
+      }
+
+      document.querySelectorAll(".nav button").forEach(btn => {
+        btn.addEventListener("click", () => setView(btn.dataset.view));
+      });
+      const sidebar = document.getElementById("sidebar");
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        sidebarBackdrop.classList.add("open");
+      });
+      sidebarBackdrop.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        sidebarBackdrop.classList.remove("open");
+      });
+      document.querySelectorAll(".nav button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sidebar.classList.remove("open");
+          sidebarBackdrop.classList.remove("open");
+        });
+      });
+      document.getElementById("calModeGeneral").addEventListener("click", () => {
+        calendarMode = "general";
+        selectedEmployeeId = "";
+        renderCalendar();
+      });
+      document.getElementById("calModeEmployee").addEventListener("click", () => {
+        calendarMode = "employee";
+        renderCalendar();
+      });
+
+      document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "modalBackdrop") closeModal();
+      });
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("serviceModalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "serviceModalBackdrop") closeServiceModal();
+      });
+      document.getElementById("serviceModalClose").addEventListener("click", closeServiceModal);
+      document.getElementById("serviceModalCancel").addEventListener("click", closeServiceModal);
+      document.getElementById("serviceModalConfirm").addEventListener("click", async () => {
+        const select = document.getElementById("serviceModalSelect");
+        const serviceId = select.value;
+        if (!serviceId || !pendingStatusMove) {
+          document.getElementById("serviceModalError").classList.remove("hidden");
+          return;
+        }
+        const { appointmentId, targetStatus } = pendingStatusMove;
+        await updateAppointment(appointmentId, { status: targetStatus, service_id: serviceId });
+        closeServiceModal();
+      });
+
+      document.getElementById("dateModalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "dateModalBackdrop") closeDateModal();
+      });
+      document.getElementById("dateModalClose").addEventListener("click", closeDateModal);
+      document.getElementById("dateModalCancel").addEventListener("click", closeDateModal);
+      function parsePickerToIso(dateValue, timeValue) {
+        if (!dateValue || !timeValue) return null;
+        return `${dateValue}T${timeValue}:00`;
+      }
+
+      document.getElementById("dateModalConfirm").addEventListener("click", async () => {
+        const dateValue = document.getElementById("dateModalPicker").value;
+        const timeValue = document.getElementById("dateModalTime").value;
+        if (!dateValue || !timeValue || !pendingDateMove) {
+          document.getElementById("dateModalError").classList.remove("hidden");
+          return;
+        }
+        const startAt = parsePickerToIso(dateValue, timeValue);
+        if (!startAt) {
+          document.getElementById("dateModalError").classList.remove("hidden");
+          return;
+        }
+        const { appointmentId, targetStatus } = pendingDateMove;
+        const appt = state.appointments.find(a => a.id === appointmentId);
+        const serviceId = appt ? appt.service_id : null;
+        const duration = (state.services.find(s => s.id === serviceId) || {}).duration_minutes || 0;
+        const endAt = startAt ? addMinutesISO(startAt, duration) : null;
+        await updateAppointment(appointmentId, { status: targetStatus, start_at: startAt, end_at: endAt });
+        closeDateModal();
+      });
+
+      document.getElementById("confirmModalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "confirmModalBackdrop") closeConfirmEmployeeModal();
+      });
+      document.getElementById("confirmModalClose").addEventListener("click", closeConfirmEmployeeModal);
+      document.getElementById("confirmModalCancel").addEventListener("click", closeConfirmEmployeeModal);
+      document.getElementById("confirmModalAccept").addEventListener("click", async () => {
+        if (pendingEmployeeMove) {
+          const { appointmentId, employeeId, assigneeEmail } = pendingEmployeeMove;
+          await updateAppointment(appointmentId, { employee_id: employeeId, assignee_email: assigneeEmail });
+        } else if (pendingInlineAssign) {
+          const { appointmentId, employeeId, assigneeEmail } = pendingInlineAssign;
+          await updateAppointment(appointmentId, { employee_id: employeeId, assignee_email: assigneeEmail });
+          pendingInlineAssign = null;
+        }
+        closeConfirmEmployeeModal();
+      });
+
+      setView("table");
+      loadAll();
+    </script>
+  </body>
+</html>

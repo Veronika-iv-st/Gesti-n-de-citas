@@ -1,0 +1,25 @@
+﻿{
+  "clients": [
+    {
+      "id": "c_001",
+      "nombre": "Lucia",
+      "apellidos": "Gomez",
+      "telefono": "+34 600 111 222",
+      "correo": "lucia.gomez@example.com"
+    },
+    {
+      "id": "c_002",
+      "nombre": "Javier",
+      "apellidos": "Martin",
+      "telefono": "+34 600 333 444",
+      "correo": "javier.martin@example.com"
+    },
+    {
+      "id": "c_003",
+      "nombre": "Sofia",
+      "apellidos": "Lopez",
+      "telefono": "+34 600 555 666",
+      "correo": "sofia.lopez@example.com"
+    }
+  ]
+}
